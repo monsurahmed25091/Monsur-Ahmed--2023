@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monsur Search</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4285f4">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#fff;
+}
+
+.container{
+text-align:center;
+width:90%;
+max-width:600px;
+}
+
+.logo{
+font-size:60px;
+font-weight:bold;
+color:#4285f4;
+margin-bottom:20px;
+}
+
+.search-box{
+display:flex;
+align-items:center;
+border:1px solid #ddd;
+border-radius:30px;
+padding:12px 20px;
+box-shadow:0 2px 5px rgba(0,0,0,.15);
+}
+
+.search-box input{
+border:none;
+outline:none;
+flex:1;
+font-size:18px;
+}
+
+.buttons{
+margin-top:20px;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+border:none;
+border-radius:5px;
+background:#4285f4;
+color:#fff;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="logo">Monsur</div>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search the web...">
+</div>
+
+<div class="buttons">
+<button onclick="searchGoogle()">Search</button>
+</div>
+</div>
+
+<script>
+function searchGoogle(){
+let q=document.getElementById("search").value;
+if(q.trim()!==""){
+window.location.href=
+"https://www.google.com/search?q="+encodeURIComponent(q);
+}
+}
+
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
